@@ -15,10 +15,9 @@ import org.keycloak.services.resources.RealmsResource;
 import java.net.URI;
 
 public class KeycloakCASClientInstallation implements ClientInstallationProvider {
-
     @Override
-    public Response generateInstallation(KeycloakSession session, RealmModel realm, ClientModel client, URI baseUri) {
-        UriBuilder bindingUrlBuilder = UriBuilder.fromUri(baseUri);
+    public Response generateInstallation(KeycloakSession session, RealmModel realm, ClientModel client, URI serverBaseUri, boolean includeSecrets) {
+        UriBuilder bindingUrlBuilder = UriBuilder.fromUri(serverBaseUri);
         String bindingUrl = RealmsResource.protocolUrl(bindingUrlBuilder)
                 .build(realm.getName(), CASLoginProtocol.LOGIN_PROTOCOL).toString();
         String description = "CAS Server URL: " + bindingUrl + "\n" +
